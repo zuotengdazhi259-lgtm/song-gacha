@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#250d38">
+<title>FRUITS ZIPPER SONG GACHA</title>
+<style>
+:root{--pink:#ff8bc8;--gold:#ffe7a0;--violet:#c9a3ff;--white:#fff8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--white);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:radial-gradient(ellipse at 50% -5%,#a34683 0,#4a1c5c 32%,#1c0b30 75%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffd7f0 1px,transparent 1px);background-size:53px 53px,89px 89px;background-position:0 0,20px 31px;animation:stars 18s linear infinite}
+@keyframes stars{to{background-position:53px 53px,-69px 120px}}
+.wrap{width:min(850px,93vw);margin:auto;padding:28px 0 55px;position:relative}
+header{text-align:center;margin:12px 0 24px}.kicker{letter-spacing:.25em;color:#ffd0ee;font-size:11px;font-weight:900}
+h1{font-size:clamp(27px,7vw,46px);line-height:1.12;margin:10px 0;color:#fff;text-shadow:0 0 20px #ff78c7,0 3px 0 #853c91}
+.sub{color:#f1d9f0;font-size:13px}
+.panel{border:1px solid #ffffff38;background:linear-gradient(145deg,#ffffff1b,#ffffff08);backdrop-filter:blur(12px);border-radius:25px;padding:clamp(13px,3vw,22px);box-shadow:0 18px 60px #0007}
+.stage{height:240px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle,#b04c9955,transparent 62%),#210e35;border:1px solid #ffffff25}
+.orb{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font-size:55px;background:radial-gradient(circle at 35% 25%,#fff,#ffc0e7 25%,#d15eaa 60%,#64276e 85%);box-shadow:0 0 28px #ff8bce,0 0 80px #c75cff;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px) scale(1.04)}}
+.ring{position:absolute;width:200px;height:200px;border:2px solid #ffe0f6aa;border-radius:50%;animation:spin 9s linear infinite}.ring:after{content:"✦";position:absolute;top:7px;left:24px;color:#fff2a8;font-size:22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stage.shake .orb{animation:shake .18s linear infinite}
+@keyframes shake{25%{transform:translate(5px,-4px) rotate(5deg)}75%{transform:translate(-5px,4px) rotate(-5deg)}}
+.stage.burst:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 0%,#ffe69a99 12%,#ff8cdb66 38%,transparent 70%);animation:burst .8s ease-out forwards}
+@keyframes burst{from{transform:scale(.1);opacity:1}to{transform:scale(2.2);opacity:0}}
+.actions{display:flex;gap:10px;margin-top:16px}button{font:inherit;border:0;cursor:pointer;color:#39123e;font-weight:900;border-radius:14px;padding:13px 12px;background:linear-gradient(110deg,#ffe9a8,#ff9cda);box-shadow:0 5px 0 #91427f,0 8px 24px #ff80cf40;transition:.15s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #91427f}button:disabled{opacity:.55;cursor:wait}.actions button{flex:1}
+.note{text-align:center;font-size:11px;color:#e3cce6;margin:12px 0 0}
+.tabs{display:flex;gap:8px;margin-top:18px}.tabs button{flex:1;padding:11px 8px;font-size:13px}.tabs button.active{background:linear-gradient(110deg,#ffc1e8,#d5b2ff);outline:2px solid #fff8}
+.view{margin-top:18px}.result{display:none;margin-top:17px;text-align:center;padding:18px 12px;border-radius:19px;border:1px solid #ffffff40;background:#1c0e2c}.result.show{display:block;animation:appear .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes appear{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.rarity{font-size:14px;font-weight:1000;letter-spacing:.25em;margin-bottom:8px}.song{font-size:clamp(21px,5.5vw,33px);font-weight:1000;line-height:1.3;text-shadow:0 2px 15px currentColor;overflow-wrap:anywhere}.tag{font-size:10px;letter-spacing:.14em;color:#ead7ef;margin-top:9px}
+.UR{color:#fff0a0}.SSSR{color:#ffb4ef}.SSR{color:#ffc3dd}.SR{color:#a9eaff}.R{color:#d2baff}.N{color:#ddd8e7}
+.result.UR{background:radial-gradient(circle at 50% 0%,#b78a315c,transparent 65%),#24162f;box-shadow:0 0 38px #ffe17b66}
+.result.SSSR{background:radial-gradient(circle at 50% 0%,#d34bc477,transparent 65%),#27102f;box-shadow:0 0 34px #ff70e566}
+.result.SSR{background:radial-gradient(circle at 50% 0%,#c04d8c55,transparent 65%),#24132f;box-shadow:0 0 25px #ff9bdc44}
+.ten-title{text-align:center;font-size:18px;font-weight:1000;color:#ffe5f6;margin-bottom:13px}
+.ten-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ten-card{min-height:94px;padding:11px 8px;border-radius:13px;border:1px solid #ffffff35;background:#ffffff0d;display:flex;flex-direction:column;justify-content:center;gap:8px;animation:appear .4s both}
+.ten-card.UR{border-color:#ffe69a;background:linear-gradient(145deg,#80602e77,#34233c);box-shadow:inset 0 0 18px #ffe69a33}
+.ten-card.SSSR{border-color:#ff9be8;background:linear-gradient(145deg,#873d7966,#30203e);box-shadow:inset 0 0 16px #ff83dc44}
+.ten-card .song-name{font-size:12px;font-weight:900;line-height:1.35;color:#fff;text-align:center;overflow-wrap:anywhere}
+.pill{font-size:10px;font-weight:1000;letter-spacing:.08em;min-width:45px;text-align:center;padding:5px 7px;border-radius:8px;background:#ffffff18;align-self:center}
+.ten-summary{text-align:center;color:#e8d7ee;font-size:11px;margin-top:13px;line-height:1.7}
+.dex-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dex-count{font-size:12px;color:#ffe3f5;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.filters button{padding:7px 10px;font-size:11px;box-shadow:none;background:#ffffff18;color:#fff;border:1px solid #ffffff25}.filters button.active{background:linear-gradient(110deg,#ffe8a7,#ff9bdc);color:#34113e}
+.dex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dex-card{min-height:76px;padding:10px;border-radius:13px;border:1px solid #ffffff20;background:#ffffff0c;display:flex;flex-direction:column;justify-content:center;gap:7px}.dex-card.locked{opacity:.5;filter:grayscale(.8)}.dex-meta{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#dfcde9}.dex-song{font-size:12px;font-weight:850;line-height:1.35;overflow-wrap:anywhere}
+.history{margin-top:18px}h2{font-size:16px;margin:0 0 10px}.history-list{display:grid;gap:7px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;background:#ffffff0c;border:1px solid #ffffff16;border-radius:11px;font-size:12px}
+.odds{margin-top:18px;font-size:12px;color:#dfcde9;line-height:1.8}.odds summary{cursor:pointer;font-weight:800;color:#ffe0f4}.odds ul{padding-left:20px}
+footer{text-align:center;color:#b69bbd;font-size:10px;margin-top:24px}
+.confetti{position:fixed;top:-20px;z-index:5;pointer-events:none;font-size:20px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(min-width:650px){.dex-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ten-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="kicker">FRUITS ZIPPER ✦ MUSIC COLLECTION</div>
+ <h1>FRUITS ZIPPER 曲ガチャ</h1>
+ <div class="sub">きらめくステージから、運命の1曲を引き当てよう。</div>
+</header>
+<main class="panel">
+ <div class="stage" id="stage"><div class="ring"></div><div class="orb">🍓</div></div>
+ <div class="actions"><button id="one">1回ガチャを引く</button><button id="ten">10連ガチャを引く</button></div>
+ <p class="note">10連では同じ曲は重複しません（次の10連では再び出ます）。</p>
+ <div class="result" id="result" aria-live="polite"></div>
+ <div class="tabs"><button class="active" id="gachaTab">🍓 ガチャ</button><button id="dexTab">📖 曲図鑑</button></div>
+ <section class="view" id="gachaView">
+  <section class="history"><h2>✦ ガチャ履歴</h2><div class="history-list" id="history"><div class="item"><span>まだ曲を引いていません</span><span class="pill">---</span></div></div></section>
+  <details class="odds"><summary>レアリティ・排出率について</summary>
+   <ul><li>UR：0.5%</li><li>SSSR：1%</li><li>SSR：8%</li><li>SR：24%</li><li>R：41.5%</li><li>N：25%</li></ul>
+   <p>合計100%。各レアリティ内の曲は均等な確率で抽選されます。</p>
+  </details>
+ </section>
+ <section class="view" id="dexView" hidden>
+  <div class="dex-head"><h2>📖 FRUITS ZIPPER 曲図鑑</h2><span class="dex-count" id="dexCount"></span></div>
+  <p class="note" style="text-align:left;margin:0">ガチャで引いた曲が登録されるよ！未獲得曲は「？？？」表示。</p>
+  <div class="filters" id="dexFilters"></div><div class="dex-grid" id="dexGrid"></div>
+ </section>
+</main>
+<footer>Unofficial fan-made FRUITS ZIPPER song gacha · Collection is saved in this browser</footer>
+</div>
+<script>
+const pools = {"UR": ["君の明るい未来を追いかけて", "虹"], "SSSR": ["完璧主義で☆", "skyfeelan", "RADIO GALAXY", "超めでたいソング 〜こんなに幸せでいいのかな？〜", "ぴゅあいんざわーるど", "はちゃめちゃわちゃライフ!", "成長期なので。", "じょい！×３"], "SSR": ["世界はキミからはじまる", "ハピチョコ", "CO-個性", "キミコイ", "さん", "ピポパポ", "JAM", "君と目があったとき", "センセーション", "1,2,3,FOOOOUR", "秘密のアティチュード"], "SR": ["ふれふるサマー!", "好き、お願い", "Sugarless GiRL", "KawaiiってMagic", "ふるっぱーりー！", "ぶちかませよ！", "ふるっぱれーど", "ずっと、ずっと、ずっと！", "スターライト・ヴァルキリー", "ハートのローラーコースター", "ぱーすとめいみー", "Chill out", "Bye-Bye", "月の音", "ぴんきーれっど！", "すーぱーかれんたいむ", "末っ子パラドックス", "Spotlight", "マナカマナカマナ", "天真爛漫", "フルーツバスケット", "BABY I LOVED"], "R": ["NEW KAWAI", "かがみ", "We are Frontier", "Re→TRY & FLYI", "ファミリー・サマー・バケーション", "Going!"], "N": ["わたしの一番かわいいところ", "ぱわーオブらぶ"]};
+const weights=[["UR",0.5],["SSSR",1],["SSR",8],["SR",24],["R",41.5],["N",25]];
+const rarityOrder=["UR","SSSR","SSR","SR","R","N"];
+const allSongs=Object.entries(pools).flatMap(([rarity,songs])=>songs.map(song=>({rarity,song})));
+const storageKey="fruitszipperSongDex_v1";
+let collection=JSON.parse(localStorage.getItem(storageKey)||"{}");
+let history=[],dexFilter="ALL",busy=false;
+const stage=document.getElementById("stage"),result=document.getElementById("result");
+const one=document.getElementById("one"),ten=document.getElementById("ten");
+const gachaTab=document.getElementById("gachaTab"),dexTab=document.getElementById("dexTab");
+function switchView(which){const dex=which==="dex";document.getElementById("gachaView").hidden=dex;document.getElementById("dexView").hidden=!dex;gachaTab.classList.toggle("active",!dex);dexTab.classList.toggle("active",dex);if(dex)renderDex()}
+gachaTab.addEventListener("click",()=>switchView("gacha"));dexTab.addEventListener("click",()=>switchView("dex"));
+function register(item){collection[item.song]=item.rarity;localStorage.setItem(storageKey,JSON.stringify(collection))}
+function renderDex(){
+ const count=allSongs.filter(x=>collection[x.song]).length;
+ document.getElementById("dexCount").textContent=`${count} / ${allSongs.length} 曲`;
+ const filters=["ALL",...rarityOrder];
+ document.getElementById("dexFilters").innerHTML=filters.map(f=>`<button class="${dexFilter===f?"active":""}" data-filter="${f}">${f==="ALL"?"すべて":f}</button>`).join("");
+ document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{dexFilter=b.dataset.filter;renderDex()}));
+ const list=allSongs.filter(x=>dexFilter==="ALL"||x.rarity===dexFilter);
+ document.getElementById("dexGrid").innerHTML=list.map(x=>{const found=!!collection[x.song];return `<article class="dex-card ${found?"":"locked"}"><div class="dex-meta"><span class="pill ${x.rarity}">${x.rarity}</span><span>${found?"DISCOVERED":"？？？"}</span></div><div class="dex-song">${found?x.song:"？？？？？？"}</div></article>`}).join("");
+}
+function draw(excluded=new Set()){
+ // 重複防止は今回の10連の中だけ。次の10連では除外セットを新しく作る。
+ const groups=rarityOrder.map(r=>({rarity:r,weight:weights.find(x=>x[0]===r)[1],songs:pools[r].filter(s=>!excluded.has(s))})).filter(g=>g.songs.length);
+ const total=groups.reduce((s,g)=>s+g.weight,0);let roll=Math.random()*total,chosen=groups[groups.length-1];
+ for(const g of groups){roll-=g.weight;if(roll<0){chosen=g;break}}
+ return {rarity:chosen.rarity,song:chosen.songs[Math.floor(Math.random()*chosen.songs.length)]};
+}
+function burstConfetti(amount=38){const symbols=["✦","✧","💖","✨","🍓","★"];for(let i=0;i<amount;i++){const e=document.createElement("span");e.className="confetti";e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.45+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),2400)}}
+function renderHistory(){document.getElementById("history").innerHTML=history.length?history.slice(0,30).map(x=>`<div class="item"><span>${x.song}</span><span class="pill ${x.rarity}">${x.rarity}</span></div>`).join(""):'<div class="item"><span>まだ曲を引いていません</span><span class="pill">---</span></div>'}
+function showSingle(x){result.className="result show "+x.rarity;result.innerHTML=`<div class="rarity">✦ ${x.rarity} ✦</div><div class="song">${x.song}</div><div class="tag">${x.rarity==="UR"?"✧ MYTHICAL DISCOVERY ✧":x.rarity==="SSSR"?"✦ ULTRA SPECIAL DISCOVERY ✦":"✦ NEW DISCOVERY ✦"}</div>`}
+function showTen(items){
+ const counts=rarityOrder.map(r=>`${r} ${items.filter(x=>x.rarity===r).length}`).join("　/　");
+ result.className="result show";
+ result.innerHTML=`<div class="ten-title">✦ 10連ガチャ結果 ✦</div><div class="ten-grid">${items.map((x,i)=>`<article class="ten-card ${x.rarity}" style="animation-delay:${i*65}ms"><span class="pill ${x.rarity}">${x.rarity}</span><div class="song-name">${x.song}</div></article>`).join("")}</div><div class="ten-summary">${counts}</div>`;
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function pull(count){
+ if(busy)return;busy=true;one.disabled=ten.disabled=true;result.className="result";result.innerHTML="";
+ stage.classList.add("shake");await wait(1050);
+ const excluded=new Set(),items=[];
+ for(let i=0;i<count;i++){const x=draw(count===10?excluded:new Set());items.push(x);if(count===10)excluded.add(x.song)}
+ items.forEach(x=>{register(x);history.unshift(x)});history=history.slice(0,30);
+ const best=items.reduce((a,b)=>rarityOrder.indexOf(a.rarity)<rarityOrder.indexOf(b.rarity)?a:b);
+ stage.classList.remove("shake");stage.classList.add("burst");await wait(430);stage.classList.remove("burst");
+ if(["UR","SSSR","SSR"].includes(best.rarity)){burstConfetti(best.rarity==="UR"?75:best.rarity==="SSSR"?55:38);stage.style.boxShadow=`inset 0 0 85px ${best.rarity==="UR"?"#ffe69a":best.rarity==="SSSR"?"#ff8bdf":"#ffaddc"}`}
+ if(count===1)showSingle(best);else showTen(items);
+ renderHistory();await wait(250);one.disabled=ten.disabled=false;busy=false;
+}
+one.addEventListener("click",()=>pull(1));ten.addEventListener("click",()=>pull(10));
+renderDex();
+</script>
+</body>
+</html>
